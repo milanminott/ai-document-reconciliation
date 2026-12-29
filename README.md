@@ -4,9 +4,9 @@
 
 ## Project Overview
 
-I worked with a small business specializing in collision repair, Advanced Driver Assistance Systems (ADAS) calibration, and robotics. The business partners with Allstate, GEICO, and Progressive.
+As an independent AI automation consultant, I work with a collision repair business whose process includes ADAS calibration, and with shops in the Allstate, GEICO and Progressive direct repair networks.
 
-I identified an opportunity to streamline a time-intensive manual process involving the reconciliation of repair estimates, insurance approvals, and supplemental documentation.
+Preparing a repair estimate used to take the shop 2–4 hours. With AI assistance, it now takes 30–45 minutes. Once an estimate is written, the team still needs to check it against invoices and prior insurance approvals. That review went from 60–90 minutes to about 7 minutes per file.
 
 I wrote and tested structured instructions for ChatGPT to perform line-by-line comparisons, identify discrepancies, account for previously approved charges, and generate color-coded reports for estimator review.
 
@@ -32,14 +32,13 @@ This experience reinforced my interest in helping small and midsized businesses 
 
 | Performance Metric | Result |
 |---|---|
-| Previous manual review time | 60–90 minutes per file |
-| AI-assisted review time | Approximately 7 minutes per file |
-| Reduction in processing time | Approximately 88–92% |
-| Time saved per file | 53–83 minutes |
+| Estimate preparation | 2–4 hours before, 30–45 minutes with AI assistance |
+| Document review per file | 60–90 minutes before, about 7 minutes with AI assistance |
+| Time saved on document review | About 53–83 minutes per file (88–92%) |
 | Potential discrepancies identified | Under $100 to several thousand dollars per file |
 | Adoption | Incorporated into daily operations |
 
-These results reflect the broader document reconciliation workflow. Potential discrepancies require verification before reimbursement is requested.
+The shop tracks estimate preparation and document review separately. The estimator checks each flagged item before deciding whether to request reimbursement.
 
 ## The Business Challenge
 
@@ -99,11 +98,6 @@ The following fictional example illustrates how the reconciliation process works
 The original comparison suggested a $510 discrepancy. Reviewing previously approved supplements eliminated $196 in potential duplicate requests.
 
 The remaining $314 consisted of $296 requiring follow-up and $18 requiring additional verification.
-
-## Sample Deliverables
-
-- [Highlighted Shop Estimate](./shop-estimate.pdf)
-- [Supplement Reconciliation Report](./supplement-reconciliation.pdf)
 
 ### Color Coding
 
