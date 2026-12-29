@@ -1,32 +1,14 @@
 # AI-Powered Estimate Reconciliation
 
-**Applied AI | Robotics & Industrial Automation | Strategy & Operations | Process Optimization**
+**Applied AI | Strategy & Operations | Process Optimization**
 
 ## Project Overview
 
-As an independent AI automation consultant, I work with a collision repair business whose process includes ADAS calibration, and with shops in the Allstate, GEICO and Progressive direct repair networks.
+I developed this workflow as an independent AI automation consultant for a collision repair shop that also handles ADAS calibration. Other shops in the Allstate, GEICO and Progressive direct repair networks now use it.
 
 Preparing a repair estimate used to take the shop 2–4 hours. With AI assistance, it now takes 30–45 minutes. Once an estimate is written, the team still needs to check it against invoices and prior insurance approvals. That review went from 60–90 minutes to about 7 minutes per file.
 
 I wrote and tested structured instructions for ChatGPT to perform line-by-line comparisons, identify discrepancies, account for previously approved charges, and generate color-coded reports for estimator review.
-
-## Robotics, ADAS & Industrial Automation
-
-The business uses the Autel MaxiSYS IA1000, a robotic ADAS calibration and wheel alignment system that automates target positioning for advanced vehicle safety systems.
-
-Working in this environment gave me insight into how robotics, artificial intelligence, and business operations intersect within a traditional service industry.
-
-My project focused on automating the administrative and financial processes surrounding repair operations.
-
-### Opportunities for Further Automation
-
-- Reconciling robotic calibration reports with repair estimates and insurance approvals.
-- Identifying discrepancies between completed calibrations and documented services.
-- Tracking equipment utilization and operational throughput.
-- Evaluating the financial return on robotic equipment investments.
-- Connecting physical automation with administrative workflows.
-
-This experience reinforced my interest in helping small and midsized businesses adopt robotics and applied AI to improve operational efficiency and support growth.
 
 ## Business Impact
 
@@ -130,6 +112,29 @@ The workflow was designed to improve efficiency while preserving professional ju
 
 This approach could be adapted to other document-intensive business environments, including manufacturing, robotics, industrial automation, healthcare, supply chain management, and insurance operations.
 
+<details>
+<summary>Related work in ADAS calibration</summary>
+
+## Robotics, ADAS & Industrial Automation
+
+The business uses the Autel MaxiSYS IA1000, a robotic ADAS calibration and wheel alignment system that automates target positioning for advanced vehicle safety systems.
+
+Working in this environment gave me insight into how robotics, artificial intelligence, and business operations intersect within a traditional service industry.
+
+My project focused on automating the administrative and financial processes surrounding repair operations.
+
+### Opportunities for Further Automation
+
+- Reconciling robotic calibration reports with repair estimates and insurance approvals.
+- Identifying discrepancies between completed calibrations and documented services.
+- Tracking equipment utilization and operational throughput.
+- Evaluating the financial return on robotic equipment investments.
+- Connecting physical automation with administrative workflows.
+
+This experience reinforced my interest in helping small and midsized businesses adopt robotics and applied AI to improve operational efficiency and support growth.
+
+</details>
+
 ## Confidentiality
 
 All sample records and financial amounts in this demonstration are fictional. No confidential customer information or proprietary business documents are included.
@@ -139,3 +144,7 @@ All sample records and financial amounts in this demonstration are fictional. No
 **Milan Minott**
 
 [LinkedIn](https://www.linkedin.com/in/milanminott) | [GitHub](https://github.com/milanminott)
+
+## How AI was used
+
+I wrote and tested the instructions ChatGPT uses to compare uploaded estimates, invoices and prior approvals. ChatGPT highlights possible differences and helps prepare a report. The estimator checks each item against the source documents and decides what to submit. ChatGPT also helped prepare the fictional example above.
