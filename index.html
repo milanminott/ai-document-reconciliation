@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estimate reconciliation | Milan Minott</title>
+<meta name="description" content="Compare a fictional collision repair estimate with two insurer supplements. Trace each difference and print a report for estimator review.">
+<style>
+:root{--ink:#142f3b;--deep:#0e303b;--sub:#506570;--green:#006b60;--mint:#d9f6ec;--line:#d7e3e4;--paper:#f2f6f6;--peach:#ffdec1;--yellow:#ffec8c;--orange:#8e380b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{width:min(94%,1220px);margin:auto}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.16}
+h1{font-size:clamp(32px,3.45vw,47px);letter-spacing:-.044em;margin:6px 0 10px}h2{font-size:23px}h3{font-size:17px}
+button,a,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #3496e1;outline-offset:3px}
+header{background:var(--deep);color:white}
+.row,.brand,.button,.links,.key,.tabbar,.details,.paneltop{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.row,.paneltop{justify-content:space-between}
+.top{min-height:60px;border-bottom:1px solid #34515a;gap:8px}
+.brand b{letter-spacing:-.03em}.brand span{border-left:1px solid #49616a;padding-left:13px;font-size:14px;color:#d5e4e5}.brand svg{color:#89e4cd}
+.label{font-size:12px;text-transform:uppercase;font-weight:730;letter-spacing:.105em;color:var(--green)}
+header .label{color:#9bdfcd}.intro{padding:28px 0 66px;gap:16px}.intro p{color:#d1e5e7}
+.button{justify-content:center;gap:7px;font-size:14px;font-weight:650;border:1px solid #65838a;border-radius:7px;padding:10px 15px}.button.primary{background:#e3fff5;border-color:#e3fff5;color:#10433f}.button.primary:hover{background:#b4f0dd}.button:hover{background:#2a4a54}
+.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 3px #14323c05}
+.history{margin-top:-40px;padding:18px 22px 15px}.history h2{font-size:18px}.history .hint{font-size:14px;color:var(--sub)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+.step{text-align:left;position:relative;background:white;border:1px solid #cddbdd;border-radius:8px;padding:11px 14px;color:var(--sub);min-width:0}
+.step span{display:block;font-size:14px;font-weight:650;color:var(--ink)}
+.step b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.34;color:var(--ink)}
+.step small{font-size:13px;display:block}
+.step:hover{background:#f2f8f6}.step:last-child{border-style:dashed;border-color:#88a6a5}
+.step[aria-pressed=true]{background:#e4f5f0;color:#115649;border:1px solid var(--green);box-shadow:inset 0 0 0 1px var(--green)}.step[aria-pressed=true] :is(span,b){color:#00564e}
+.step[aria-pressed=true]::after{content:"✓";background:var(--green);color:white;position:absolute;right:12px;top:12px;width:19px;height:19px;font-size:13px;line-height:19px;border-radius:50%;text-align:center;font-weight:bold}
+#historyNote{font-size:14px;color:var(--sub)}#historyNote b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(360px,1fr);gap:18px;align-items:start;margin:18px 0}
+.money{font-weight:700;font-size:28px;line-height:1.16;letter-spacing:-.035em;display:block;margin:3px 0 0}
+.totals{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;padding:20px 22px 18px;border-bottom:1px solid var(--line)}
+.totals div{color:var(--sub);font-weight:550;font-size:14px}.totals .money{color:var(--ink)}.totals div:last-child,.totals div:last-child .money{color:var(--green)}.operator{font-size:22px;color:#647986}
+.paneltop{padding:17px 21px 11px;gap:10px}.paneltop h2{font-size:20px}
+.tabbar{gap:5px}.filter{font-size:14px;font-weight:620;padding:6px 10px;border-radius:6px;color:var(--sub)}.filter:hover{background:var(--paper)}.filter[aria-pressed=true]{color:white;background:var(--ink)}.filter small{font-size:13px;padding-left:4px}
+.key{font-size:13px;color:var(--sub);gap:6px 15px;padding:1px 21px 14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:15px;height:12px;border-radius:2px;display:inline-block}
+.part{background:var(--yellow)}.labor{background:var(--peach)}
+.compare{display:grid;align-items:center;grid-template-columns:25px minmax(0,1.7fr) repeat(3,minmax(61px,.57fr)) 10px;padding:11px 20px;gap:8px;width:100%;text-align:right}
+.colhead{font-size:12px;letter-spacing:.035em;text-transform:uppercase;background:#edf3f3;color:var(--sub);font-weight:700;padding-block:9px}
+.compare span:first-child,.compare span:nth-child(2){text-align:left}
+.line{font-size:15px;border-bottom:1px solid #e5ecec}
+.line:last-child{border-bottom:0;border-radius:0 0 12px 12px}
+.line .name{font-weight:650;line-height:1.28}
+.line .name small{display:block;color:var(--sub);margin-top:2px;font-size:13px;font-weight:450}
+.line .num{color:var(--sub);font:14px ui-monospace,Consolas,monospace}.line:hover{background:#f3f8f7}
+.line[aria-current=true]{background:#eaf6f3;box-shadow:inset 4px 0 0 var(--green)}
+.line:focus-visible{position:relative;outline-offset:-3px}
+.line .chev{border:solid #54847f;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);width:7px;height:7px;margin-left:1px}
+.mark{padding:2px 5px;border-radius:3px;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.difference{font-weight:700}.zero{color:var(--sub);font-weight:400}
+.stack{display:grid;gap:16px}.review,.detail,.source{padding:20px 22px}
+.review{background:#103d42;color:white;border-color:#103d42}.review .label{color:#a7e7d8}
+.reviewgrid{display:flex;gap:12px;margin:9px 0 12px}.reviewgrid>div{flex:1;color:#c9e3e1;font-size:14px}.reviewgrid>div+div{padding-left:15px;border-left:1px solid #396268}.review .money{color:white}
+.review p{font-size:14px;line-height:1.5;color:#d3e9e6;border-top:1px solid #396268;padding-top:12px}
+.detail{border-top:4px solid var(--green)}.detail h2{margin:8px 0 5px;font-size:22px}.sub{color:var(--sub);font-size:14px}
+.detail table{width:100%;border-collapse:collapse;margin:12px 0 15px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 1px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--sub)}th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:700}.detail p{font-size:15px;margin-top:8px}
+.hold{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:650;font-size:15px;padding:0}
+.hold label{font-size:14px;display:flex;gap:7px;align-items:flex-start;margin:10px 0 0}
+input{accent-color:var(--green);margin:2px 0;width:17px;height:17px;flex-shrink:0}
+.textbtn{color:var(--green);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.source h2{font-size:18px;margin-bottom:10px}.links{align-items:flex-start;gap:9px;flex-direction:column;font-size:14px;font-weight:600}
+footer{padding:0 0 30px;font-size:13px;color:var(--sub);max-width:980px}
+footer p+p{margin-top:8px}
+.mobile,.printonly{display:none}
+dialog{color:var(--ink);padding:0;border:none;background:none;width:min(96%,495px);max-width:96vw;max-height:91vh;max-height:91dvh;border-radius:13px}
+dialog::backdrop{background:#0b2435a8}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1070px){.grid{grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:12px}.compare{padding-inline:14px;gap:5px}.line{font-size:14px}.paneltop,.totals,.review,.detail,.source,.history{padding-inline:16px}.paneltop{gap:5px}.key{padding-inline:16px}.filter{padding:5px 7px}.money{font-size:25px}.step[aria-pressed=true]::after{top:10px;right:8px}}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.stack{display:contents}.review{order:-1;display:flex;flex-wrap:wrap;align-items:center;gap:7px 20px;padding-block:13px}.reviewgrid{width:100%;max-width:300px;margin:0}.review p{border:0;padding:0;flex:1;min-width:230px}.review h2{width:100%}.mobile{display:inline-block}.step{padding:10px}.step[aria-pressed=true]::after{display:none}.line{font-size:15px}.intro{padding:20px 0 60px}.intro .row{gap:8px}.step span{font-size:14px}.step small{font-size:12px}}
+@media(max-width:710px){.steps{grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.step b{font-size:21px}.step{padding:8px 10px}.step span{font-size:13px}.step[aria-pressed=true]::after{display:block;right:8px;top:8px;width:16px;height:16px;font-size:12px;line-height:16px}.brand span{display:none}.intro p{font-size:15px}.history .hint{display:none}.review p{border-top:1px solid #396268;padding-top:8px;min-width:100%}.history{padding:13px}.totals{padding:15px;gap:8px}.totals div{font-size:13px}.money{font-size:22px}.key{gap:5px 9px;font-size:12px}.compare{grid-template-columns:22px minmax(0,1fr) 70px 8px;gap:4px 7px;padding:12px 14px}.colhead{display:none}.line .num{grid-row:1/3}.line .name{grid-column:2;grid-row:1}.line .shop{grid-column:2;grid-row:2;text-align:left;font-size:13px;color:var(--sub)}.line .insurer{display:none}.line .difference{grid-column:3;grid-row:1/3}.line .chev{grid-row:1/3;grid-column:4}.paneltop{padding-top:10px}.line:first-child{border-top:1px solid var(--line)}.button{padding:8px 11px}.intro{gap:12px}.review{gap:9px}.grid{margin:12px 0}.source{padding:14px}}
+@media(min-width:711px){.shop .mobile{display:none}}
+@media(max-width:395px){.totals{gap:4px;padding:12px 9px}.money{font-size:20px}.step[aria-pressed=true]::after{display:none}.totals div{font-size:12px}.review{padding-inline:12px}.line .name{font-size:14px}.step small{font-size:12px}.brand{gap:6px}.compare{padding-inline:10px;gap:5px;grid-template-columns:18px minmax(0,1fr) 48px 7px}.step{padding:7px}.line .shop{font-size:12px}.filter{font-size:13px}.top .label{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="wrap">
+<div class="row top"><div class="brand"><svg width="30" height="25" viewBox="0 0 32 26" fill="none" aria-hidden="true"><path d="M2 23V4l14 15L30 4v19M2 14l9 9M30 14l-9 9" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/></svg><b>Milan Minott</b><span>Applied AI &amp; Operations</span></div><div class="label">Fictional case</div></div>
+<div class="row intro"><div><div class="label">Rear impact repair &nbsp; / &nbsp; R-1042</div>
+<h1>Estimate reconciliation</h1><p>Which charges still need review after the insurer’s approvals?</p></div>
+<div class="row"><button class="button" id="reset">Reset</button><button class="button primary" id="print"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>Print report</button></div>
+</div></div></header>
+<main class="wrap">
+<section class="history card" aria-labelledby="historyTitle">
+<div class="row"><h2 id="historyTitle">Insurer approval history</h2><span class="hint">Choose a stage to compare it with shop revision 03.</span></div>
+<div class="steps" id="steps" role="group" aria-label="Compare approvals"></div>
+<p id="historyNote" aria-live="polite"></p>
+</section>
+<div class="grid">
+<section class="card" aria-labelledby="compareTitle">
+<div class="totals" id="totals" aria-live="polite"></div>
+<div class="paneltop"><h2 id="compareTitle">Shop estimate</h2><div id="filters" class="tabbar" role="group" aria-label="Filter estimate lines"></div></div>
+<div class="key"><span><i class="part"></i>Missing part</span><span><i class="labor"></i>Labor difference</span><span>Matches stay unmarked</span></div>
+<div class="compare colhead" aria-hidden="true"><span>No.</span><span>Choose a line</span><span>Shop</span><span>Insurer</span><span>Gap</span><span></span></div>
+<div id="lines"></div>
+</section>
+<div class="stack"><section class="review card" aria-labelledby="reviewHeading"><h2 id="reviewHeading" class="label">Estimator review</h2><div id="review" aria-live="polite"></div></section>
+<div id="dock"></div>
+<section class="source card"><h2>Original case files</h2><div class="links"><a href="./shop-estimate.pdf" target="_blank" rel="noopener">Highlighted shop estimate (PDF)</a><a href="./supplement-reconciliation.pdf" target="_blank" rel="noopener">Supplement 2 report (PDF)</a></div></section></div>
+</div>
+</main>
+<footer class="wrap"><p>All amounts are in US dollars. Taxes, materials and fees are excluded. The estimator checks the evidence before requesting payment. A difference alone does not establish a balance due.</p>
+<p><strong>How AI was used</strong> · ChatGPT helped compare the fictional estimates and build this demonstration. This page calculates differences in your browser. It uses no live AI or customer records. Changes clear when you reload.</p></footer>
+</div>
+<dialog id="modal" aria-labelledby="detailHeading"></dialog>
+<section class="card detail" id="detail" aria-labelledby="detailHeading"></section>
+<article id="output" class="printonly"></article>
+<style>
+@page{size:letter portrait;margin:0.5in}
+@media print{
+body{background:white;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#app,#detail,dialog{display:none!important}.printonly{display:block}
+#output h1{font-size:22pt;margin:10px 0 6px}#output h2{margin-top:18px;font-size:13pt}
+#output table{width:100%;border-collapse:collapse}#output th,#output td{font-size:9pt;padding:5px 3px}
+#output td:nth-child(2),#output th:nth-child(2),#output td:last-child,#output th:last-child{text-align:left}
+#output tr{break-inside:avoid}#output th{background:var(--paper)}#output p{margin:7px 0}#output .totals{padding:13px 0}#output .money{font-size:16pt}
+}
+@media screen and (max-width:920px){#dock{display:none}}
+</style>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),usd=v=>'$'+v.toLocaleString('en-US'),num=n=>String(n).padStart(2,'0');
+const phone=matchMedia('(max-width:920px)');
+let stage=2,decision=0,selected=4,filter=0;
+// Whole USD. Each row splits the shop and insurer values into parts and labor.
+const records=[
+ [1,'Rear bumper cover','BC-210',420,120,420,120,'11','R&R rear fascia','Both estimates include the $420 cover and 2.0 hours of labor at $60. Reflector work is already included.'],
+ [2,'Bumper refinish','Net of overlap',0,150,0,96,'12','Refinish rear fascia','The shop lists 2.5 hours at $60 after a 0.2-hour overlap deduction. The insurer allows '+(stage?'2.0':'1.6')+' hours. Each version already deducts the overlap.'],
+ [3,'Right bumper retainer','RT-014',68,18,58,18,'13','RH bumper guide','The part numbers match. Check the $68 shop price against the $58 allowance. Both estimates include 0.3 hours at $60.'],
+ [4,'Rear sensor harness','WH-310',185,36,0,0,'17','Fit rear sensor loom',''],
+ [5,'Left tail lamp','Remove and reinstall',0,24,0,24,'14','R&I LH rear lamp','Both estimates cover the same 0.4 hours at $60 for reusing the lamp.'],
+ [6,'Post-repair scan','Diagnostic labor',0,50,0,0,'15','Post-scan',''],
+ [7,'Impact absorber','EA-018',115,0,0,0,'16','Impact foam',''],
+ [8,'Rear body panel','Repair labor',0,42,0,0,'','No corresponding line','The shop lists 0.7 hours at $60. Check the repair documentation before following up.'],
+ [9,'Spray-out card','Color verification',0,18,0,0,'12*','Possible refinish inclusion','The shop lists 0.3 hours at $60. Check whether the refinish allowance already covers this color test.'],
+ [10,'Reflectors','Included in line 01',0,0,0,0,'11','R&R rear fascia','The bumper cover allowance already covers reflector labor. Adding another charge would count it twice.']
+];
+const stages=['Original estimate','Supplement 1','Supplement 2','What if?'];
+const captions=['Initial allowance','Cumulative total','Add $12 labor','Add $185 part'];
+const notes=['The original approval covers lines 11–14. Later supplements close $196 of the initial $510 gap.','This total replaces the original $736. It includes $24 more for refinish, $45 for a scan and $115 for the absorber.','The $920 cumulative approval already includes the original $736. Add only $12 for harness installation.','Hypothetical supplement 3 adds the $185 harness only. The remaining $24 in installation labor still needs review.'];
+const outcomes=['Hold for review','Included in refinish','Separate operation'];
+function rows(s){
+ return records.map(([id,name,sub,part,labor,p,l,ref,ins,note])=>{
+ if(id===2){l=s?120:96;note='The shop lists 2.5 hours at $60. The insurer allows '+(s?'2.0':'1.6')+' hours. Each version already deducts the 0.2-hour overlap.'}
+ if(id===4){l=s>=2?12:0;p=s===3?185:0;note=s===3?'The hypothetical approval covers the harness. Of the 0.6 hours requested, 0.2 are approved. Check the remaining 0.4 hours at $60.':s===2?'The $12 allowance covers just 0.2 of 0.6 installation hours. The harness itself is missing. Check the $185 part and the remaining $24 in labor separately.':'Neither the $185 part nor the 0.6 hours at $60 appears in this approval.'}
+ if(id===6){l=s?45:0;note=s?'Both sides list half an hour. The shop uses $100 per hour and the insurer uses $90, a $5 difference on this job.':'The shop lists half an hour at $100 per hour. The scan first appears on supplement 1.'}
+ if(id===7){p=s?115:0;note=s?'Both sides include the $115 part. The bumper cover line includes installation.':'The original estimate omits the $115 absorber. Supplement 1 adds the part.'}
+ if((id===4&&s<2)||([6,7].includes(id)&&!s)){ref='';ins='No corresponding line'}
+ const ask=part+labor,allow=p+l,gap=ask-allow,held=id===9&&decision===0?18:0,skip=id===9&&decision===1?18:0;
+ const action=held?'On hold':skip?'Included':!gap?'Matched':part>0&&!p?'Missing part':part>p?'Check price':'Check labor';
+ return {id,name,sub,part,labor,p,l,ref,ins,note,ask,allow,gap,held,skip,action,open:gap>skip}
+ });
+}
+const sum=(data,k)=>data.reduce((v,r)=>v+r[k],0);
+const amounts=[0,1,2,3].map(s=>sum(rows(s),'allow'));
+const filters=['All','Review','Cleared'];
+const filtered=(data,f)=>data.filter(r=>f===0||r.open===(f===1));
+const mark=(x,kind)=>kind?'<span class="mark '+kind+'">'+x+'</span>':x;
+const title=r=>mark(r.name,r.part&&!r.p?'part':r.l<r.labor&&!r.skip?'labor':'');
+const tags=r=>r.id===9?outcomes[decision]:r.sub;
+const stat=(caption,v)=>'<div>'+caption+'<b class="money">'+usd(v)+'</b></div>';
+const totals=(a,b)=>stat('Shop estimate',a)+'<span class="operator">−</span>'+stat('Insurer approved',b)+'<span class="operator">=</span>'+stat('Difference',a-b);
+$('steps').innerHTML=stages.map((name,i)=>'<button class="step" data-step="'+i+'"><span>'+name+'</span><b>'+usd(amounts[i])+'</b><small>'+captions[i]+'</small></button>').join('');
+function render(){
+ const data=rows(stage),ask=sum(data,'ask'),allow=sum(data,'allow'),gap=ask-allow,held=sum(data,'held'),skip=sum(data,'skip'),follow=gap-held-skip;
+ document.querySelectorAll('.step').forEach((b,i)=>b.setAttribute('aria-pressed',stage===i));
+ $('historyNote').innerHTML='<b>'+(stage===3?'What changes?':'Approval check')+'</b> · '+notes[stage];
+ $('totals').innerHTML=totals(ask,allow);
+ $('review').innerHTML='<div class="reviewgrid">'+stat('Follow up',follow)+stat('On hold',held)+(skip?stat('Included',skip):'')+'</div><p>'+(held?'Check whether the $18 color test is included in refinish before requesting it.':skip?'Exclude the $18 color test from follow-up. The listed estimate totals stay the same.':'The $18 color test now needs separate follow-up. Verify the supporting records.')+'</p><button class="textbtn" id="openCard" style="color:#c1f6e7;margin-top:8px">Review line 09</button>';
+ $('openCard').onclick=()=>choose(9);
+ $('filters').innerHTML=filters.map((name,f)=>'<button class="filter" data-filter="'+f+'" aria-pressed="'+(f===filter)+'">'+name+'<small>'+filtered(data,f).length+'</small></button>').join('');
+ const list=filtered(data,filter);
+ if(!list.some(r=>r.id===selected)){selected=list[0].id}
+ $('lines').innerHTML=list.map(r=>'<button class="compare line" data-line="'+r.id+'" aria-current="'+(selected===r.id)+'" aria-label="Line '+num(r.id)+' '+r.name+'. Shop '+usd(r.ask)+', insurer '+usd(r.allow)+', difference '+usd(r.gap)+'. '+r.action+'"><span class="num">'+num(r.id)+'</span><span class="name">'+title(r)+'<small>'+tags(r)+'</small></span><span class="shop"><span class="mobile">Shop&nbsp;</span>'+usd(r.ask)+'<span class="mobile">&nbsp;· Approved '+usd(r.allow)+'</span></span><span class="insurer">'+usd(r.allow)+'</span><span class="difference '+(r.gap?'':'zero')+'">'+usd(r.gap)+'</span><span class="chev"></span></button>').join('');
+ renderDetail(data.find(r=>r.id===selected));
+ $('output').innerHTML='<div class="row"><strong>Milan Minott / Applied AI</strong><b>Fictional case · R-1042</b></div><h1>Supplement reconciliation</h1><p>Rear impact repair · Shop revision 03 · '+(stage===3?'Hypothetical supplement 3':stages[stage])+'</p><div class="totals">'+totals(ask,allow)+'</div><h2>Approval history</h2><p>'+['Original $736','Cumulative $920','Add $12 labor','Hypothetical $185 part'].slice(0,stage+1).join(' &nbsp; / &nbsp; ')+'</p><p>'+notes[stage]+'</p><h2>Line comparison · USD</h2><table><thead><tr><th>Line</th><th>Operation</th><th>Insurer line</th><th>Shop</th><th>Approved</th><th>Gap</th><th>Review</th></tr></thead><tbody>'+data.map(r=>'<tr><td>'+num(r.id)+'</td><td>'+title(r)+'</td><td>'+(r.ref||'—')+'</td><td>'+usd(r.ask)+'</td><td>'+usd(r.allow)+'</td><td>'+usd(r.gap)+'</td><td>'+r.action+'</td></tr>').join('')+'</tbody></table><p>* Check line 09 against the scope of insurer line 12. A dash means no separate line.</p><h2>'+usd(follow)+' for follow-up · '+usd(held)+' on hold'+(skip?' · $18 included':'')+'</h2><p><b>Line 04</b> · '+data[3].note+'</p><p><b>Line 09</b> · '+outcomes[decision]+'. '+(held?data[8].note:'The estimator’s classification changes follow-up only.')+'</p><p>Parts difference '+usd(sum(data,'part')-sum(data,'p'))+' · Labor difference '+usd(sum(data,'labor')-sum(data,'l'))+' · Total '+usd(gap)+'</p><p>Verify each item before requesting payment. Taxes, fees and materials excluded. All records and amounts are fictional.</p>';
+}
+function renderDetail(r){
+ const tr=(label,a,b,kind)=>'<tr><td>'+mark(label,kind)+'</td><td>'+usd(a)+'</td><td>'+usd(b)+'</td><td>'+usd(a-b)+'</td></tr>';
+ $('detail').innerHTML='<div class="row"><div class="label">Shop line '+num(r.id)+' · '+(r.ref?'Insurer '+r.ref:'No insurer line')+'</div><button class="mobile textbtn" id="close">Close</button></div><h2 id="detailHeading">'+r.name+'</h2><div class="sub">'+r.ins+(r.id===4&&stage===3?' · Plus hypothetical part approval':'')+'</div><table><thead><tr><th>Item</th><th>Shop</th><th>Insurer</th><th>Gap</th></tr></thead><tbody>'+tr('Part',r.part,r.p,r.part&&!r.p?'part':'')+tr('Labor',r.labor,r.l,r.labor>r.l&&!r.skip?'labor':'')+'</tbody><tfoot>'+tr('Total',r.ask,r.allow,'')+'</tfoot></table><p>'+r.note+'</p>'+(r.id===9?'<div class="hold"><fieldset><legend>How should the estimator treat it?</legend>'+outcomes.map((x,i)=>'<label><input type="radio" name="card" value="'+i+'" '+(i===decision?'checked':'')+'>'+x+'</label>').join('')+'</fieldset><p class="sub">This choice only affects follow-up. It leaves the approval unchanged.</p></div>':'');
+ $('close').onclick=()=>$('modal').close();
+}
+function choose(id){
+ selected=id;
+ if(!filtered(rows(stage),filter).some(r=>id===r.id))filter=0;
+ render();
+ if(phone.matches){$('modal').append($('detail'));$('modal').showModal()}
+ else{const box=$('detail').getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)$('detail').scrollIntoView({block:'nearest'})}
+}
+$('modal').onclose=()=>{$('dock').append($('detail'));document.querySelector('[data-line="'+selected+'"]')?.focus({preventScroll:true})};
+phone.onchange=()=>{if($('modal').open)$('modal').close()};
+$('detail').onchange=e=>{if(e.target.name!=='card')return;decision=Number(e.target.value);filter=0;render();$('detail').querySelector('input:checked').focus({preventScroll:true})};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){stage=Number(b.dataset.step);filter=0;selected=4;render()}};
+$('filters').onclick=e=>{const b=e.target.closest('button');if(b){filter=Number(b.dataset.filter);render();$('filters').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('lines').onclick=e=>{const b=e.target.closest('button');if(b)choose(Number(b.dataset.line))};
+$('reset').onclick=()=>{stage=2;filter=0;selected=4;decision=0;render()};
+$('print').onclick=()=>window.print();
+$('dock').append($('detail'));render();
+</script>
+</body></html>
